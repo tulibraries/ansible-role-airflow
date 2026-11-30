@@ -16,7 +16,7 @@
   ansible.builtin.dnf:
     name: openssl-devel
     state: present
-    
+
 - name: 'INSTALL | Manage system dependencies'
   ansible.builtin.package:
     name: "{{ item.name }}"
@@ -158,7 +158,7 @@
     dag_packages: []
   when:
     - dag_packages is not defined or dag_packages is string
-    
+
 - name: Normalize dag_packages from dag_deps
   ansible.builtin.set_fact:
     dag_packages: >-
@@ -179,7 +179,7 @@
   loop: "{{ dag_deps.split(',') }}"
   when:
     - dag_deps | length > 0
-  
+
 - name: 'INSTALL | Manage dag dependency installation'
   become_user: "{{ airflow_user_name }}"
   become: true

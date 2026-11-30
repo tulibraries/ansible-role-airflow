@@ -4,7 +4,7 @@
   hosts: all
   pre_tasks:
     - name: Install sshd
-      yum:
+      ansible.builtin.dnf:
         name: "{{ item }}"
         state: present
       loop:
@@ -12,8 +12,8 @@
         - openssh-server
         - openssh-clients
         - openssl-libs
-    - name: start the sshd
-      service:
+    - name: Start the sshd
+      ansible.builtin.service:
         name: sshd
         state: started
   roles:

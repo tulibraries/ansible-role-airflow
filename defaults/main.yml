@@ -105,7 +105,7 @@ airflow_enable_dag_processor: true
 airflow_enable_triggerer: true
 airflow_services_systemd:
   - dest: '/etc/systemd/system/airflow-api-server.service'
-    handler: 'Restart airflow-api-server' 
+    handler: 'Restart airflow-api-server'
     options:
       Install:
         WantedBy: 'multi-user.target'
@@ -214,7 +214,7 @@ airflow_webserver_authenticate: false
 airflow_config_template: "templates/airflow.cfg.j2"
 airflow_defaults_config:
   core:
-    auth_manager: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager 
+    auth_manager: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
     dags_folder: "{{ airflow_user_home_path ~ '/airflow/dags' }}"
     executor: 'SequentialExecutor'
     parallelism: 32
@@ -226,7 +226,7 @@ airflow_defaults_config:
     # This is not real, temporary secret for testing purposes
     fernet_key: 'kV9w7m8Z0Z7l6dKX8f2Vg7sH3lQ0bW5cYyJt9eR2u1Q='
     dagbag_import_timeout: 30
-  
+
   api:
     base_url: 'http://localhost:8080'
     expose_config: true
@@ -270,7 +270,7 @@ airflow_defaults_config:
     default_owner: 'Airflow'
 
   scheduler:
-    catchup_by_default: True
+    catchup_by_default: true
     job_heartbeat_sec: 5
     max_tis_per_query: 0
     pid: "{{ airflow_pid_path }}/airflow-scheduler.pid"
