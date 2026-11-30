@@ -12,11 +12,11 @@ molecule = "*"
 molecule-plugins = {extras = ["docker"], version = "*"}
 
 [packages]
-ansible = "==12.2.0"
+ansible = ">=15.0.0,<16"
 molecule = "*"
 cryptography = "*"
 requests = "*"
 molecule-plugins = {extras = ["docker"], version = "*"}
 
 [requires]
-python_version = "3.12"
+python_version = "3.14"
