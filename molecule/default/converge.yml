@@ -14,4 +14,4 @@
   vars:
     airflow_fernet_key: '46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLbfzqDDho='
     python_version: '3.12.13'
-    is_systemd_managed_system: True
+    is_systemd_managed_system: true
