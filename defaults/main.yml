@@ -69,7 +69,6 @@ redis_bind_interface: "localhost"
 redis_port: 6379
 
 airflow_python_version: "{{ _airflow_python_version }}"
-python_version: "3.14.11"
 # Update if python version or apache airflow version changes.
 airflow_python_constraint: "--constraint=https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.14.txt"
 dags_repos_folder: "{{ airflow_user_home_path ~ '/airflow/dags_repos' }}"
