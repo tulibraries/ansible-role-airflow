@@ -135,7 +135,7 @@ def test_pip_libraries(host, library):
     Test pip libraries installed
     """
 
-    pip_path = "/var/lib/airflow/venv3.12/bin/pip3.12"
+    pip_path = "/var/lib/airflow/venv3.14/bin/pip3.14"
     libraries = host.pip.get_packages(pip_path=pip_path)
     assert libraries.get(library)
 
@@ -143,7 +143,7 @@ def test_pip_libraries(host, library):
 @pytest.mark.parametrize('path,path_type,user,group,mode', [
     ('/var/run/airflow', 'directory', 'airflow', 'airflow', 0o700),
     ('/var/lib/airflow/airflow', 'directory', 'airflow', 'airflow', 0o700),
-    ('/var/lib/airflow/venv3.12', 'directory', 'airflow', 'airflow', 0o755),
+    ('/var/lib/airflow/venv3.14', 'directory', 'airflow', 'airflow', 0o755),
     ('/var/lib/airflow/airflow/airflow.cfg', 'file', 'airflow', 'airflow',
      0o400)
     ])
@@ -220,7 +220,7 @@ def test_dags_pip_libraries(host, library):
     Test DAGs' required pip libraries installed
     """
 
-    pip_path = "/var/lib/airflow/venv3.12/bin/pip3.12"
+    pip_path = "/var/lib/airflow/venv3.14/bin/pip3.14"
     libraries = host.pip.get_packages(pip_path=pip_path)
     print(libraries)
     assert libraries.get(library)

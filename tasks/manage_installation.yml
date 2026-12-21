@@ -23,10 +23,10 @@
     state: "{{ item.state | default('present') }}"
   with_items: "{{ airflow_system_dependencies }}"
 
-- name: 'CONFIG | Use Python 3.12 as default selection'
+- name: 'CONFIG | Use Python 3.14 as default selection'
   community.general.alternatives:
     name: python3
-    path: /usr/bin/python3.12
+    path: /usr/bin/python3.14
     link: /usr/bin/python3
 
 - name: 'INSTALL | Add python symlink to python3'
