@@ -33,7 +33,7 @@ airflow_pid_owner: "{{ airflow_user_name }}"
 airflow_pid_group: "{{ airflow_user_group }}"
 airflow_pid_mode: '0700'
 
-airflow_virtualenv: "{{ airflow_user_home_path }}/venv3.12"
+airflow_virtualenv: "{{ airflow_user_home_path }}/venv3.14"
 airflow_virtualenv_mode: "0755"
 
 airflow_google_client_id: "your-client-id"
@@ -69,9 +69,8 @@ redis_bind_interface: "localhost"
 redis_port: 6379
 
 airflow_python_version: "{{ _airflow_python_version }}"
-python_version: "3.12.13"
 # Update if python version or apache airflow version changes.
-airflow_python_constraint: "--constraint=https://raw.githubusercontent.com/apache/airflow/constraints-3.3.0/constraints-3.12.txt"
+airflow_python_constraint: "--constraint=https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.14.txt"
 dags_repos_folder: "{{ airflow_user_home_path ~ '/airflow/dags_repos' }}"
 dags_folder: "{{ airflow_user_home_path ~ '/airflow/dags' }}"
 
@@ -79,7 +78,7 @@ airflow_packages:
   - name: 'GitPython'
   - name: 'Cython'
   - name: 'apache-airflow'
-    version: '3.3.0'
+    version: '3.4.1'
   - name: 'pipenv'
   - name: 'numpy'
   - name: 'apache-airflow-providers-amazon'
