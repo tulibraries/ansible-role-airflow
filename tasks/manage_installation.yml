@@ -23,6 +23,18 @@
     state: "{{ item.state | default('present') }}"
   with_items: "{{ airflow_system_dependencies }}"
 
+- name: 'INSTALL | Ensure packaging is available to Ansible Python'
+  become: true
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/python3.14
+      - -m
+      - pip
+      - install
+      - packaging
+  register: airflow_packaging_install
+  changed_when: "'Successfully installed' in airflow_packaging_install.stdout"
+
 - name: 'INSTALL | Add python symlink to python3'
   ansible.builtin.file:
     force: true
